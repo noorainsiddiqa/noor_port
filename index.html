@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noorain Siddiqa N — Web Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F1B3D',
+            navyDeep: '#0B1531',
+            surface: '#162552',
+            hairline: 'rgba(243, 238, 227, 0.16)',
+            cream: '#F3EEE3',
+            muted: 'rgba(243, 238, 227, 0.72)',
+            glacier: '#62A7EA',
+          },
+          fontFamily: {
+            display: ['"Syne"', 'sans-serif'],
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body class="bg-navy text-cream selection:bg-glacier selection:text-navy">
+
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true">
+    <span id="cursor-label">EXPLORE</span>
+  </div>
+
+  <div id="preloader" role="status" aria-label="Loading Portfolio">
+    <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted">
+      <span>NSN // STUDIO-STYLE INDEX</span>
+      <span>BENGALURU, IN</span>
+    </div>
+
+    <div class="w-full space-y-5">
+      <div class="flex items-end justify-between gap-4">
+        <div class="font-mono text-xs uppercase tracking-widest text-muted">
+          INITIALIZING PORTFOLIO
+        </div>
+        <div id="preloader-count" class="font-display text-6xl sm:text-8xl md:text-9xl font-extrabold tracking-tighter text-cream leading-none tabular-nums">
+          00%
+        </div>
+      </div>
+      <div class="w-full h-[1px] bg-hairline overflow-hidden">
+        <div id="preloader-bar" class="h-full bg-glacier w-0 transition-all duration-75 ease-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-hairline bg-navy/90 backdrop-blur-md">
+    <div class="w-full px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
+      <a href="#intro" data-cursor="TOP" class="interactive flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-cream hover:text-glacier transition-colors shrink-0">
+        <span class="w-2 h-2 rounded-full bg-glacier"></span>
+        <span class="hidden sm:inline font-medium">NSN // STUDIO-STYLE INDEX</span>
+        <span class="sm:hidden font-medium">NSN // INDEX</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-6 font-mono text-[11px] uppercase tracking-widest text-muted">
+        <a href="#about" data-cursor="READ" class="interactive hover:text-cream transition-colors">About <span class="text-glacier">/02</span></a>
+        <a href="#projects" data-cursor="VIEW" class="interactive hover:text-cream transition-colors">Projects <span class="text-glacier">/03</span></a>
+        <a href="#stack" data-cursor="STACK" class="interactive hover:text-cream transition-colors">Stack <span class="text-glacier">/04</span></a>
+        <a href="#timeline" data-cursor="PATH" class="interactive hover:text-cream transition-colors">Timeline <span class="text-glacier">/05</span></a>
+        <a href="#contact" data-cursor="MAIL" class="interactive hover:text-cream transition-colors">Contact <span class="text-glacier">/06</span></a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-4">
+        <div class="hidden md:flex items-center gap-2 font-mono text-[11px] tracking-wider text-muted border-r border-hairline pr-4">
+          <span class="text-cream/60">BLR</span>
+          <span id="ist-clock" class="text-cream tabular-nums">00:00:00</span>
+          <span class="text-[10px] text-glacier">IST</span>
+        </div>
+
+        <button id="audio-toggle" type="button" data-cursor="SOUND" aria-pressed="false" class="interactive hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-hairline font-mono text-[10px] uppercase tracking-widest text-muted hover:text-cream hover:border-cream/40 transition-colors">
+          <span id="audio-dot" class="w-1.5 h-1.5 rounded-full bg-muted transition-colors"></span>
+          <span id="audio-label">SOUND OFF</span>
+        </button>
+
+        <a href="#contact" data-cursor="HELLO" class="interactive hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cream text-navy font-mono text-[11px] font-medium uppercase tracking-wider hover:bg-glacier hover:text-navy transition-colors">
+          <span>GET IN TOUCH</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button id="mobile-menu-open" type="button" aria-label="Open Navigation Menu" class="xl:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-hairline font-mono text-[11px] uppercase tracking-widest text-cream hover:border-glacier hover:text-glacier transition-colors">
+          <span>MENU</span>
+          <span class="text-glacier">+</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="drawer-backdrop fixed inset-0 z-[9990] bg-navyDeep/85 backdrop-blur-md flex justify-end" aria-hidden="true">
+    <div class="drawer-panel w-full max-w-sm h-full bg-navy border-l border-hairline p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b border-hairline pb-5 mb-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">NAVIGATION</span>
+          <button id="mobile-menu-close" type="button" class="px-3.5 py-1.5 rounded-full border border-hairline font-mono text-xs uppercase tracking-widest text-cream hover:border-glacier hover:text-glacier transition-colors">
+            CLOSE ✕
+          </button>
+        </div>
+
+        <nav class="flex flex-col divide-y divide-hairline border-t border-b border-hairline">
+          <a href="#intro" class="mobile-nav-link py-4 flex items-center justify-between font-display text-2xl font-bold uppercase text-cream hover:text-glacier transition-colors">
+            <span>Intro</span>
+            <span class="font-mono text-xs text-glacier">/01</span>
+          </a>
+          <a href="#about" class="mobile-nav-link py-4 flex items-center justify-between font-display text-2xl font-bold uppercase text-cream hover:text-glacier transition-colors">
+            <span>About &amp; Focus</span>
+            <span class="font-mono text-xs text-glacier">/02</span>
+          </a>
+          <a href="#projects" class="mobile-nav-link py-4 flex items-center justify-between font-display text-2xl font-bold uppercase text-cream hover:text-glacier transition-colors">
+            <span>Projects</span>
+            <span class="font-mono text-xs text-glacier">/03</span>
+          </a>
+          <a href="#stack" class="mobile-nav-link py-4 flex items-center justify-between font-display text-2xl font-bold uppercase text-cream hover:text-glacier transition-colors">
+            <span>Tech Stack</span>
+            <span class="font-mono text-xs text-glacier">/04</span>
+          </a>
+          <a href="#timeline" class="mobile-nav-link py-4 flex items-center justify-between font-display text-2xl font-bold uppercase text-cream hover:text-glacier transition-colors">
+            <span>Timeline</span>
+            <span class="font-mono text-xs text-glacier">/05</span>
+          </a>
+          <a href="#contact" class="mobile-nav-link py-4 flex items-center justify-between font-display text-2xl font-bold uppercase text-cream hover:text-glacier transition-colors">
+            <span>Contact</span>
+            <span class="font-mono text-xs text-glacier">/06</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="space-y-4 pt-6 border-t border-hairline">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-muted">AMBIENT SYNTH</span>
+          <button id="audio-toggle-mobile" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-hairline font-mono text-[10px] uppercase tracking-widest text-cream">
+            <span id="audio-dot-mobile" class="w-1.5 h-1.5 rounded-full bg-muted"></span>
+            <span id="audio-label-mobile">SOUND OFF</span>
+          </button>
+        </div>
+        <div class="flex items-center justify-between font-mono text-[11px] text-muted">
+          <span>BENGALURU, IN</span>
+          <span id="ist-clock-mobile" class="text-cream tabular-nums">00:00:00 IST</span>
+        </div>
+        <a href="#contact" class="mobile-nav-link block w-full text-center py-3 rounded-full bg-glacier text-navy font-mono text-xs font-medium uppercase tracking-widest hover:bg-cream transition-colors">
+          GET IN TOUCH ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="intro" class="relative min-h-screen w-full flex flex-col justify-between pt-16 border-b border-hairline overflow-hidden">
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+      <div class="absolute inset-0 bg-gradient-to-b from-navy/60 via-navy/20 to-navy/95 z-10 pointer-events-none"></div>
+
+      <div class="relative z-20 px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-muted">
+        <div class="flex items-center gap-4 sm:gap-6">
+          <span class="text-glacier">[01 / INTRO]</span>
+          <span>BENGALURU, IN</span>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-hairline bg-surface/85 text-cream">
+          <span class="w-2 h-2 rounded-full bg-glacier pulse-dot"></span>
+          <span>OPEN TO OPPORTUNITIES</span>
+        </div>
+      </div>
+
+      <div class="relative z-20 px-4 sm:px-6 lg:px-10 my-auto py-14 sm:py-20">
+        <div class="max-w-7xl">
+          <div class="flex flex-wrap items-center gap-3 mb-6">
+            <span class="px-3.5 py-1.5 rounded-full border border-glacier/60 bg-glacier/15 font-mono text-xs font-medium uppercase tracking-[0.2em] text-glacier">
+              WEB DEVELOPER
+            </span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">
+              // CSE (DATA SCIENCE) HONOURS
+            </span>
+          </div>
+
+          <h1 class="display-title text-5xl sm:text-7xl md:text-8xl lg:text-[6.8rem] font-extrabold uppercase text-cream">
+            NOORAIN<br />
+            SIDDIQA <span class="text-glacier">N</span>
+          </h1>
+
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+            <div class="md:col-span-5">
+              <div class="inline-flex items-baseline gap-3 border-t border-hairline pt-4 w-full">
+                <span class="font-mono text-xs text-glacier uppercase tracking-widest">ROLE</span>
+                <span class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-cream">
+                  WEB DEVELOPER
+                </span>
+              </div>
+            </div>
+            <div class="md:col-span-7">
+              <p class="text-base sm:text-lg text-cream/80 font-light leading-relaxed max-w-2xl border-t border-hairline pt-4">
+                Engineering intelligent web applications and spatial interfaces at the intersection of <span class="text-cream font-medium">AI, Machine Learning, Computer Vision</span>, and <span class="text-cream font-medium">Full Stack Development</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-20 px-4 sm:px-6 lg:px-10 py-5 border-t border-hairline bg-navyDeep/70 backdrop-blur-sm flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted">
+        <a href="#about" data-cursor="SCROLL" class="interactive inline-flex items-center gap-2 text-cream hover:text-glacier transition-colors">
+          <span>(SCROLL)</span>
+          <span class="animate-bounce text-glacier">↓</span>
+        </a>
+
+        <div class="flex items-center gap-6">
+          <a href="https://github.com/noorainsiddiqa" target="_blank" rel="noopener noreferrer" data-cursor="OPEN" class="interactive text-cream hover:text-glacier transition-colors">
+            GITHUB ↗
+          </a>
+          <a href="https://www.linkedin.com/in/noorain-siddiqa-n-" target="_blank" rel="noopener noreferrer" data-cursor="OPEN" class="interactive text-cream hover:text-glacier transition-colors">
+            LINKEDIN ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="border-b border-hairline">
+      <div class="px-4 sm:px-6 lg:px-10 py-20 sm:py-28 lg:py-36">
+        <div class="flex items-center justify-between border-b border-hairline pb-4 mb-14 font-mono text-xs uppercase tracking-widest text-muted reveal">
+          <span class="text-glacier">/02 — ABOUT &amp; FOCUS</span>
+          <span>PROFILE &amp; DOMAINS</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-7 space-y-8 reveal">
+            <h2 class="display-title text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase text-cream">
+              Building intelligent systems with creative precision.
+            </h2>
+
+            <p class="text-base sm:text-lg md:text-xl text-cream/85 font-light leading-relaxed">
+              I'm a Computer Science student passionate about Artificial Intelligence, Machine Learning, Computer Vision, and Software Development. I enjoy building intelligent applications that combine technology and creativity to solve real-world problems. My interests include developing AI-powered systems, exploring machine learning models, and creating software solutions with meaningful impact.
+            </p>
+
+            <blockquote class="relative p-6 sm:p-8 rounded-2xl border border-hairline bg-surface border-l-4 border-l-glacier">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-glacier block mb-3">
+                ENGINEERING PHILOSOPHY
+              </span>
+              <p class="text-lg sm:text-xl font-medium text-cream leading-snug">
+                “I believe in learning through building — experimenting with ideas, creating projects, and continuously improving my skills.”
+              </p>
+            </blockquote>
+          </div>
+
+          <div class="lg:col-span-5 space-y-12 reveal">
+            <div>
+              <div class="flex items-center justify-between mb-4 font-mono text-xs uppercase tracking-widest text-muted">
+                <span>CURRENTLY EXPLORING</span>
+                <span class="text-glacier">(05)</span>
+              </div>
+
+              <ol class="border-t border-hairline divide-y divide-hairline">
+                <li class="group py-4 flex items-center justify-between gap-4 hover:bg-surface/80 px-3 -mx-3 rounded-lg transition-colors">
+                  <div class="flex items-center gap-4">
+                    <span class="font-mono text-xs text-glacier">01</span>
+                    <span class="text-base sm:text-lg font-medium text-cream group-hover:text-glacier transition-colors">Artificial Intelligence &amp; Machine Learning</span>
+                  </div>
+                  <span class="font-mono text-xs text-muted group-hover:text-glacier transition-colors">→</span>
+                </li>
+                <li class="group py-4 flex items-center justify-between gap-4 hover:bg-surface/80 px-3 -mx-3 rounded-lg transition-colors">
+                  <div class="flex items-center gap-4">
+                    <span class="font-mono text-xs text-glacier">02</span>
+                    <span class="text-base sm:text-lg font-medium text-cream group-hover:text-glacier transition-colors">Computer Vision</span>
+                  </div>
+                  <span class="font-mono text-xs text-muted group-hover:text-glacier transition-colors">→</span>
+                </li>
+                <li class="group py-4 flex items-center justify-between gap-4 hover:bg-surface/80 px-3 -mx-3 rounded-lg transition-colors">
+                  <div class="flex items-center gap-4">
+                    <span class="font-mono text-xs text-glacier">03</span>
+                    <span class="text-base sm:text-lg font-medium text-cream group-hover:text-glacier transition-colors">Full Stack Development</span>
+                  </div>
+                  <span class="font-mono text-xs text-muted group-hover:text-glacier transition-colors">→</span>
+                </li>
+                <li class="group py-4 flex items-center justify-between gap-4 hover:bg-surface/80 px-3 -mx-3 rounded-lg transition-colors">
+                  <div class="flex items-center gap-4">
+                    <span class="font-mono text-xs text-glacier">04</span>
+                    <span class="text-base sm:text-lg font-medium text-cream group-hover:text-glacier transition-colors">Data Structures &amp; Algorithms</span>
+                  </div>
+                  <span class="font-mono text-xs text-muted group-hover:text-glacier transition-colors">→</span>
+                </li>
+                <li class="group py-4 flex items-center justify-between gap-4 hover:bg-surface/80 px-3 -mx-3 rounded-lg transition-colors">
+                  <div class="flex items-center gap-4">
+                    <span class="font-mono text-xs text-glacier">05</span>
+                    <span class="text-base sm:text-lg font-medium text-cream group-hover:text-glacier transition-colors">Software Engineering</span>
+                  </div>
+                  <span class="font-mono text-xs text-muted group-hover:text-glacier transition-colors">→</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="p-6 rounded-2xl border border-hairline bg-surface">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-hairline font-mono text-xs uppercase tracking-widest">
+                <span class="text-cream">LANGUAGES FLUENT IN</span>
+                <span class="text-glacier">(06)</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <div class="px-3 py-2.5 rounded-xl border border-hairline bg-navyDeep flex items-center justify-between">
+                  <span class="text-sm font-medium text-cream">English</span>
+                  <span class="font-mono text-[10px] text-glacier">01</span>
+                </div>
+                <div class="px-3 py-2.5 rounded-xl border border-hairline bg-navyDeep flex items-center justify-between">
+                  <span class="text-sm font-medium text-cream">Urdu</span>
+                  <span class="font-mono text-[10px] text-glacier">02</span>
+                </div>
+                <div class="px-3 py-2.5 rounded-xl border border-hairline bg-navyDeep flex items-center justify-between">
+                  <span class="text-sm font-medium text-cream">Hindi</span>
+                  <span class="font-mono text-[10px] text-glacier">03</span>
+                </div>
+                <div class="px-3 py-2.5 rounded-xl border border-hairline bg-navyDeep flex items-center justify-between">
+                  <span class="text-sm font-medium text-cream">Tamil</span>
+                  <span class="font-mono text-[10px] text-glacier">04</span>
+                </div>
+                <div class="px-3 py-2.5 rounded-xl border border-hairline bg-navyDeep flex items-center justify-between">
+                  <span class="text-sm font-medium text-cream">Arabic</span>
+                  <span class="font-mono text-[10px] text-glacier">05</span>
+                </div>
+                <div class="px-3 py-2.5 rounded-xl border border-hairline bg-navyDeep flex items-center justify-between">
+                  <span class="text-sm font-medium text-cream">Kannada</span>
+                  <span class="font-mono text-[10px] text-glacier">06</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="border-b border-hairline">
+      <div class="px-4 sm:px-6 lg:px-10 py-20 sm:py-28 lg:py-36">
+        <div class="flex items-center justify-between border-b border-hairline pb-4 mb-10 font-mono text-xs uppercase tracking-widest text-muted reveal">
+          <span class="text-glacier">/03 — SELECTED PROJECTS</span>
+          <span>ENGINEERING ARCHIVE</span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 reveal">
+          <h2 class="display-title text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase text-cream">
+            FEATURED WORK
+          </h2>
+          <p class="font-mono text-xs uppercase tracking-widest text-muted">
+            (04) PROJECTS — SELECT ANY CARD TO INSPECT
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+
+          <article class="project-card interactive group rounded-2xl border border-hairline bg-surface overflow-hidden hover:border-glacier/60 transition-all duration-300 flex flex-col reveal" data-project="driver-monitoring" data-cursor="INSPECT">
+            <div class="relative h-64 sm:h-72 w-full bg-navyDeep border-b border-hairline overflow-hidden">
+              <canvas id="canvas-driver" class="w-full h-full block"></canvas>
+              <div class="absolute top-4 left-4 font-mono text-[11px] px-3 py-1 rounded-full bg-navy/90 border border-hairline text-cream">
+                01 / 04
+              </div>
+              <div class="absolute bottom-4 right-4 font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded bg-navy/85 border border-hairline text-muted">
+                CV // REAL-TIME SAFETY
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="display-title text-2xl sm:text-3xl font-extrabold uppercase text-cream group-hover:text-glacier transition-colors mb-3">
+                  Driver Monitoring System
+                </h3>
+                <p class="text-sm sm:text-base text-cream/80 leading-relaxed mb-6">
+                  Real-time computer vision application detecting driver drowsiness and phone usage, delivering instant audio beep and SMS safety alerts.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-7">
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Computer Vision</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Python</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">OpenCV</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Machine Learning</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Real-Time Alerts</span>
+                </div>
+              </div>
+              <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                <button type="button" data-open-project="driver-monitoring" data-cursor="INSPECT" class="interactive inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cream hover:text-glacier transition-colors">
+                  <span>INSPECT DETAILS</span>
+                  <span class="text-glacier">+</span>
+                </button>
+                <a href="https://github.com/noorainsiddiqa/driver-monitoring-system" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" data-cursor="OPEN" class="interactive inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] uppercase tracking-wider text-cream hover:bg-glacier hover:text-navy hover:border-glacier transition-colors">
+                  <span>GITHUB</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card interactive group rounded-2xl border border-hairline bg-surface overflow-hidden hover:border-glacier/60 transition-all duration-300 flex flex-col reveal" data-project="cpu-simulator" data-cursor="INSPECT">
+            <div class="relative h-64 sm:h-72 w-full bg-navyDeep border-b border-hairline overflow-hidden">
+              <canvas id="canvas-cpu" class="w-full h-full block"></canvas>
+              <div class="absolute top-4 left-4 font-mono text-[11px] px-3 py-1 rounded-full bg-navy/90 border border-hairline text-cream">
+                02 / 04
+              </div>
+              <div class="absolute bottom-4 right-4 font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded bg-navy/85 border border-hairline text-muted">
+                OS // SCHEDULING SIM
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="display-title text-2xl sm:text-3xl font-extrabold uppercase text-cream group-hover:text-glacier transition-colors mb-3">
+                  CPU-Simulator
+                </h3>
+                <p class="text-sm sm:text-base text-cream/80 leading-relaxed mb-6">
+                  Desktop-based CPU Scheduling Simulator developed in Python demonstrating FCFS, SJF, SRTF, Priority, and Round Robin scheduling.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-7">
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Python</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">OS Scheduling</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">FCFS / SJF / SRTF</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Priority &amp; Round Robin</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Desktop App</span>
+                </div>
+              </div>
+              <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                <button type="button" data-open-project="cpu-simulator" data-cursor="INSPECT" class="interactive inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cream hover:text-glacier transition-colors">
+                  <span>INSPECT DETAILS</span>
+                  <span class="text-glacier">+</span>
+                </button>
+                <a href="https://github.com/noorainsiddiqa/CPU-Simulator" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" data-cursor="OPEN" class="interactive inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] uppercase tracking-wider text-cream hover:bg-glacier hover:text-navy hover:border-glacier transition-colors">
+                  <span>GITHUB</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card interactive group rounded-2xl border border-hairline bg-surface overflow-hidden hover:border-glacier/60 transition-all duration-300 flex flex-col reveal" data-project="soundspace" data-cursor="INSPECT">
+            <div class="relative h-64 sm:h-72 w-full bg-navyDeep border-b border-hairline overflow-hidden">
+              <canvas id="canvas-soundspace" class="w-full h-full block"></canvas>
+              <div class="absolute top-4 left-4 font-mono text-[11px] px-3 py-1 rounded-full bg-navy/90 border border-hairline text-cream">
+                03 / 04
+              </div>
+              <div class="absolute bottom-4 right-4 font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded bg-navy/85 border border-hairline text-muted">
+                AI // SONIC MATCHING
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="display-title text-2xl sm:text-3xl font-extrabold uppercase text-cream group-hover:text-glacier transition-colors mb-3">
+                  SoundSpace
+                </h3>
+                <p class="text-sm sm:text-base text-cream/80 leading-relaxed mb-6">
+                  Campus-exclusive, AI-powered friendship discovery platform connecting students through music taste compatibility via Spotify data.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-7">
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Full Stack</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">AI Matching</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Spotify API</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Web Platform</span>
+                </div>
+              </div>
+              <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                <button type="button" data-open-project="soundspace" data-cursor="INSPECT" class="interactive inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cream hover:text-glacier transition-colors">
+                  <span>INSPECT DETAILS</span>
+                  <span class="text-glacier">+</span>
+                </button>
+                <a href="https://github.com/noorainsiddiqa/SoundSpaceweb" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" data-cursor="OPEN" class="interactive inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] uppercase tracking-wider text-cream hover:bg-glacier hover:text-navy hover:border-glacier transition-colors">
+                  <span>GITHUB</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card interactive group rounded-2xl border border-hairline bg-surface overflow-hidden hover:border-glacier/70 transition-all duration-300 flex flex-col reveal" data-project="asif-portfolio" data-cursor="INSPECT">
+            <div class="relative h-64 sm:h-72 w-full bg-navyDeep border-b border-hairline overflow-hidden">
+              <canvas id="canvas-asif" class="w-full h-full block"></canvas>
+              <div class="absolute top-4 left-4 font-mono text-[11px] px-3 py-1 rounded-full bg-navy/90 border border-hairline text-cream">
+                04 / 04
+              </div>
+              <div class="absolute top-4 right-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy/90 border border-glacier/60 font-mono text-[10px] uppercase tracking-widest text-glacier">
+                <span class="w-2 h-2 rounded-full bg-glacier pulse-dot"></span>
+                <span>IN DEVELOPMENT</span>
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="display-title text-2xl sm:text-3xl font-extrabold uppercase text-cream group-hover:text-glacier transition-colors mb-3">
+                  Asif Ali Ahmed Portfolio
+                </h3>
+                <p class="text-sm sm:text-base text-cream/80 leading-relaxed mb-6">
+                  Interactive 3D web developer portfolio blending spatial WebGL computing, complex React ecosystems, and highly optimized frontend engineering.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-7">
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">React</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Three.js</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">WebGL</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">GSAP</span>
+                  <span class="px-2.5 py-1 rounded-full border border-hairline bg-navyDeep font-mono text-[11px] text-muted">Frontend Engineering</span>
+                </div>
+              </div>
+              <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                <button type="button" data-open-project="asif-portfolio" data-cursor="INSPECT" class="interactive inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cream hover:text-glacier transition-colors">
+                  <span>INSPECT DETAILS</span>
+                  <span class="text-glacier">+</span>
+                </button>
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-glacier/50 bg-glacier/15 font-mono text-[11px] uppercase tracking-wider text-glacier">
+                  <span class="w-1.5 h-1.5 rounded-full bg-glacier pulse-dot"></span>
+                  <span>IN DEVELOPMENT</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="border-b border-hairline">
+      <div class="px-4 sm:px-6 lg:px-10 pt-20 sm:pt-28 pb-12">
+        <div class="flex items-center justify-between border-b border-hairline pb-4 mb-10 font-mono text-xs uppercase tracking-widest text-muted reveal">
+          <span class="text-glacier">/04 — TECH STACK</span>
+          <span>TOOLS &amp; CAPABILITIES</span>
+        </div>
+        <h2 class="display-title text-4xl sm:text-6xl font-extrabold uppercase text-cream max-w-4xl reveal">
+          TECHNICAL ARSENAL
+        </h2>
+      </div>
+
+      <div class="border-y border-hairline py-6 sm:py-8 bg-surface">
+        <div class="marquee-wrap">
+          <div class="marquee-track font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-cream">
+            <span class="mx-6">AI &amp; MACHINE LEARNING</span><span class="text-glacier">•</span>
+            <span class="mx-6">COMPUTER VISION</span><span class="text-glacier">•</span>
+            <span class="mx-6">FULL STACK</span><span class="text-glacier">•</span>
+            <span class="mx-6">3D &amp; WEBGL</span><span class="text-glacier">•</span>
+            <span class="mx-6">PYTHON</span><span class="text-glacier">•</span>
+            <span class="mx-6">REACT</span><span class="text-glacier">•</span>
+            <span class="mx-6">THREE.JS</span><span class="text-glacier">•</span>
+            <span class="mx-6">NODE.JS</span><span class="text-glacier">•</span>
+            <span class="mx-6">AI &amp; MACHINE LEARNING</span><span class="text-glacier">•</span>
+            <span class="mx-6">COMPUTER VISION</span><span class="text-glacier">•</span>
+            <span class="mx-6">FULL STACK</span><span class="text-glacier">•</span>
+            <span class="mx-6">3D &amp; WEBGL</span><span class="text-glacier">•</span>
+            <span class="mx-6">PYTHON</span><span class="text-glacier">•</span>
+            <span class="mx-6">REACT</span><span class="text-glacier">•</span>
+            <span class="mx-6">THREE.JS</span><span class="text-glacier">•</span>
+            <span class="mx-6">NODE.JS</span><span class="text-glacier">•</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+        <div id="stack-filters" class="flex flex-wrap gap-2.5 mb-10 reveal" role="tablist" aria-label="Filter Tech Stack Categories">
+          <button type="button" data-filter="all" data-cursor="FILTER" class="stack-filter-btn interactive px-4 py-2 rounded-full border border-glacier bg-glacier text-navy font-mono text-[11px] font-medium uppercase tracking-widest transition-colors">
+            All (06)
+          </button>
+          <button type="button" data-filter="languages" data-cursor="FILTER" class="stack-filter-btn interactive px-4 py-2 rounded-full border border-hairline bg-surface text-muted hover:text-cream hover:border-cream/40 font-mono text-[11px] uppercase tracking-widest transition-colors">
+            Programming Languages
+          </button>
+          <button type="button" data-filter="aiml" data-cursor="FILTER" class="stack-filter-btn interactive px-4 py-2 rounded-full border border-hairline bg-surface text-muted hover:text-cream hover:border-cream/40 font-mono text-[11px] uppercase tracking-widest transition-colors">
+            AI &amp; ML
+          </button>
+          <button type="button" data-filter="web" data-cursor="FILTER" class="stack-filter-btn interactive px-4 py-2 rounded-full border border-hairline bg-surface text-muted hover:text-cream hover:border-cream/40 font-mono text-[11px] uppercase tracking-widest transition-colors">
+            Web Development
+          </button>
+          <button type="button" data-filter="creative3d" data-cursor="FILTER" class="stack-filter-btn interactive px-4 py-2 rounded-full border border-hairline bg-surface text-muted hover:text-cream hover:border-cream/40 font-mono text-[11px] uppercase tracking-widest transition-colors">
+            Creative &amp; 3D
+          </button>
+          <button type="button" data-filter="databases" data-cursor="FILTER" class="stack-filter-btn interactive px-4 py-2 rounded-full border border-hairline bg-surface text-muted hover:text-cream hover:border-cream/40 font-mono text-[11px] uppercase tracking-widest transition-colors">
+            Databases &amp; Backend
+          </button>
+          <button type="button" data-filter="tools" data-cursor="FILTER" class="stack-filter-btn interactive px-4 py-2 rounded-full border border-hairline bg-surface text-muted hover:text-cream hover:border-cream/40 font-mono text-[11px] uppercase tracking-widest transition-colors">
+            Tools &amp; Platforms
+          </button>
+        </div>
+
+        <div id="stack-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <div class="stack-card p-6 sm:p-7 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors" data-category="languages">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-hairline">
+              <span class="font-mono text-xs text-glacier">01</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-muted">6 SKILLS</span>
+            </div>
+            <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream mb-5">
+              Programming Languages
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Python</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Java</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">C++</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">C</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">JavaScript</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">SQL</span>
+            </div>
+          </div>
+
+          <div class="stack-card p-6 sm:p-7 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors" data-category="aiml">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-hairline">
+              <span class="font-mono text-xs text-glacier">02</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-muted">6 SKILLS</span>
+            </div>
+            <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream mb-5">
+              Artificial Intelligence &amp; Machine Learning
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Machine Learning</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Deep Learning</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Computer Vision</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">OpenCV</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">TensorFlow</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">PyTorch</span>
+            </div>
+          </div>
+
+          <div class="stack-card p-6 sm:p-7 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors" data-category="web">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-hairline">
+              <span class="font-mono text-xs text-glacier">03</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-muted">4 SKILLS</span>
+            </div>
+            <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream mb-5">
+              Web Development
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">HTML5</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">CSS3</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">React</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Node.js</span>
+            </div>
+          </div>
+
+          <div class="stack-card p-6 sm:p-7 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors" data-category="creative3d">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-hairline">
+              <span class="font-mono text-xs text-glacier">04</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-muted">3 SKILLS</span>
+            </div>
+            <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream mb-5">
+              Creative &amp; 3D Development
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Three.js</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">React Three Fiber</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">GSAP</span>
+            </div>
+          </div>
+
+          <div class="stack-card p-6 sm:p-7 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors" data-category="databases">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-hairline">
+              <span class="font-mono text-xs text-glacier">05</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-muted">3 SKILLS</span>
+            </div>
+            <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream mb-5">
+              Databases &amp; Backend
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">MongoDB</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Firebase</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">MySQL</span>
+            </div>
+          </div>
+
+          <div class="stack-card p-6 sm:p-7 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors" data-category="tools">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-hairline">
+              <span class="font-mono text-xs text-glacier">06</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-muted">5 SKILLS</span>
+            </div>
+            <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream mb-5">
+              Tools &amp; Platforms
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Git</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">GitHub</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">VS Code</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Figma</span>
+              <span class="px-3 py-1.5 rounded-lg border border-hairline bg-navyDeep font-mono text-xs text-cream">Blender</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="border-b border-hairline">
+      <div class="px-4 sm:px-6 lg:px-10 py-20 sm:py-28 lg:py-36">
+        <div class="flex items-center justify-between border-b border-hairline pb-4 mb-12 font-mono text-xs uppercase tracking-widest text-muted reveal">
+          <span class="text-glacier">/05 — EXPERIENCE &amp; EDUCATION</span>
+          <span>CHRONOLOGICAL RECORD</span>
+        </div>
+
+        <h2 class="display-title text-4xl sm:text-6xl font-extrabold uppercase text-cream mb-16 reveal">
+          JOURNEY &amp; MILESTONES
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16">
+
+          <div class="reveal">
+            <div class="flex items-center justify-between pb-4 mb-8 border-b border-hairline font-mono text-xs uppercase tracking-widest">
+              <span class="text-cream">EXPERIENCE &amp; ACTIVITIES</span>
+              <span class="text-glacier">02 ENTRIES</span>
+            </div>
+
+            <div class="relative pl-6 sm:pl-8 border-l border-hairline space-y-8">
+              <div class="relative group p-6 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors">
+                <span class="absolute -left-[31px] sm:-left-[39px] top-7 w-3 h-3 rounded-full bg-glacier ring-4 ring-navy"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-navyDeep border border-glacier/50 text-glacier">
+                    6 MONTHS
+                  </span>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-muted">
+                    INTERNSHIP
+                  </span>
+                </div>
+                <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream group-hover:text-glacier transition-colors mb-1">
+                  Web Developer Intern
+                </h3>
+                <div class="font-mono text-xs uppercase tracking-wider text-cream/75 mb-4">
+                  ScrideED
+                </div>
+                <p class="text-sm sm:text-base text-cream/80 leading-relaxed">
+                  Worked on web development projects and contributed to content marketing initiatives, bridging technical execution with digital engagement.
+                </p>
+              </div>
+
+              <div class="relative group p-6 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors">
+                <span class="absolute -left-[31px] sm:-left-[39px] top-7 w-3 h-3 rounded-full bg-cream group-hover:bg-glacier ring-4 ring-navy transition-colors"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-navyDeep border border-hairline text-cream">
+                    ONGOING
+                  </span>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-muted">
+                    COMPETITIVE BUILDING
+                  </span>
+                </div>
+                <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream group-hover:text-glacier transition-colors mb-3">
+                  Hackathons &amp; Rapid Prototyping
+                </h3>
+                <p class="text-sm sm:text-base text-cream/80 leading-relaxed">
+                  Participated in numerous hackathons, building and shipping AI, computer vision, and full-stack software solutions in collaborative high-intensity sprints.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <div class="flex items-center justify-between pb-4 mb-8 border-b border-hairline font-mono text-xs uppercase tracking-widest">
+              <span class="text-cream">EDUCATION</span>
+              <span class="text-glacier">03 ENTRIES</span>
+            </div>
+
+            <div class="relative pl-6 sm:pl-8 border-l border-hairline space-y-6">
+              <div class="relative group p-6 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors">
+                <span class="absolute -left-[31px] sm:-left-[39px] top-7 w-3 h-3 rounded-full bg-glacier ring-4 ring-navy"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-navyDeep border border-glacier/50 text-glacier">
+                    CURRENTLY IN 3RD YEAR
+                  </span>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-muted">
+                    UNDERGRADUATE
+                  </span>
+                </div>
+                <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream group-hover:text-glacier transition-colors mb-2">
+                  B.E. in CSE (Data Science) with Honours
+                </h3>
+                <div class="font-mono text-xs uppercase tracking-wider text-cream/75">
+                  SJB Institute of Technology
+                </div>
+              </div>
+
+              <div class="relative group p-6 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors">
+                <span class="absolute -left-[31px] sm:-left-[39px] top-7 w-3 h-3 rounded-full bg-cream group-hover:bg-glacier ring-4 ring-navy transition-colors"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-navyDeep border border-hairline text-muted">
+                    COMPLETED
+                  </span>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-muted">
+                    PRE-UNIVERSITY
+                  </span>
+                </div>
+                <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream group-hover:text-glacier transition-colors mb-2">
+                  Pre-University (PU)
+                </h3>
+                <div class="font-mono text-xs uppercase tracking-wider text-cream/75">
+                  St. Joseph's Girls PU College
+                </div>
+              </div>
+
+              <div class="relative group p-6 rounded-2xl border border-hairline bg-surface hover:border-glacier/60 transition-colors">
+                <span class="absolute -left-[31px] sm:-left-[39px] top-7 w-3 h-3 rounded-full bg-cream group-hover:bg-glacier ring-4 ring-navy transition-colors"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-navyDeep border border-hairline text-muted">
+                    COMPLETED
+                  </span>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-muted">
+                    SECONDARY SCHOOL
+                  </span>
+                </div>
+                <h3 class="display-title text-xl sm:text-2xl font-bold uppercase text-cream group-hover:text-glacier transition-colors mb-2">
+                  High School
+                </h3>
+                <div class="font-mono text-xs uppercase tracking-wider text-cream/75">
+                  St. Joseph's Girls High School
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-navy">
+      <div class="px-4 sm:px-6 lg:px-10 py-20 sm:py-28 lg:py-36">
+        <div class="flex items-center justify-between border-b border-hairline pb-4 mb-12 font-mono text-xs uppercase tracking-widest text-muted reveal">
+          <span class="text-glacier">/06 — CONTACT</span>
+          <span>START A CONVERSATION</span>
+        </div>
+
+        <div class="max-w-6xl reveal">
+          <h2 class="display-title text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase text-cream">
+            GOT A PROJECT OR OPPORTUNITY IN MIND? <span class="text-glacier">LET'S BUILD IT TOGETHER.</span>
+          </h2>
+
+          <div class="mt-12 p-6 sm:p-10 rounded-2xl border border-hairline bg-surface flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-muted block mb-2">
+                DIRECT EMAIL
+              </span>
+              <a href="mailto:noorainsiddiqa@gmail.com" data-cursor="MAIL" class="interactive font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-cream hover:text-glacier transition-colors break-all">
+                noorainsiddiqa@gmail.com
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <button id="copy-email-btn" type="button" data-cursor="COPY" class="interactive px-6 py-3.5 rounded-full border border-hairline bg-navyDeep text-cream font-mono text-xs uppercase tracking-widest hover:border-glacier hover:text-glacier transition-colors">
+                COPY EMAIL
+              </button>
+              <a href="mailto:noorainsiddiqa@gmail.com" data-cursor="SEND" class="interactive px-6 py-3.5 rounded-full bg-glacier text-navy font-mono text-xs font-medium uppercase tracking-widest hover:bg-cream hover:text-navy transition-colors">
+                SEND EMAIL ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="https://www.linkedin.com/in/noorain-siddiqa-n-" target="_blank" rel="noopener noreferrer" data-cursor="OPEN" class="interactive group p-6 rounded-2xl border border-hairline bg-surface hover:border-glacier transition-colors flex items-center justify-between">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1">PROFESSIONAL</span>
+                <span class="font-display text-xl font-bold uppercase text-cream group-hover:text-glacier transition-colors">LinkedIn</span>
+              </div>
+              <span class="font-mono text-xl text-muted group-hover:text-glacier group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+            </a>
+
+            <a href="https://github.com/noorainsiddiqa" target="_blank" rel="noopener noreferrer" data-cursor="OPEN" class="interactive group p-6 rounded-2xl border border-hairline bg-surface hover:border-glacier transition-colors flex items-center justify-between">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1">OPEN SOURCE</span>
+                <span class="font-display text-xl font-bold uppercase text-cream group-hover:text-glacier transition-colors">GitHub</span>
+              </div>
+              <span class="font-mono text-xl text-muted group-hover:text-glacier group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+            </a>
+
+            <a href="mailto:noorainsiddiqa@gmail.com" data-cursor="MAIL" class="interactive group p-6 rounded-2xl border border-hairline bg-surface hover:border-glacier transition-colors flex items-center justify-between">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1">DIRECT INBOX</span>
+                <span class="font-display text-xl font-bold uppercase text-cream group-hover:text-glacier transition-colors">Email</span>
+              </div>
+              <span class="font-mono text-xl text-muted group-hover:text-glacier group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline bg-navyDeep/60 px-4 sm:px-6 lg:px-10 py-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 font-mono text-xs uppercase tracking-widest text-muted">
+          <nav aria-label="Footer Navigation" class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="#intro" data-cursor="TOP" class="interactive hover:text-cream transition-colors">/01 Intro</a>
+            <a href="#about" data-cursor="READ" class="interactive hover:text-cream transition-colors">/02 About</a>
+            <a href="#projects" data-cursor="VIEW" class="interactive hover:text-cream transition-colors">/03 Projects</a>
+            <a href="#stack" data-cursor="STACK" class="interactive hover:text-cream transition-colors">/04 Stack</a>
+            <a href="#timeline" data-cursor="PATH" class="interactive hover:text-cream transition-colors">/05 Timeline</a>
+            <a href="#contact" data-cursor="MAIL" class="interactive hover:text-cream transition-colors">/06 Contact</a>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span class="text-cream/85">BENGALURU, IN // <span id="ist-clock-footer" class="tabular-nums text-glacier">00:00:00 IST</span></span>
+            <span>© 2026 Noorain Siddiqa N</span>
+          </div>
+
+          <button id="back-to-top" type="button" data-cursor="TOP" class="interactive self-start lg:self-auto text-cream hover:text-glacier transition-colors">
+            BACK TO TOP ↑
+          </button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div id="project-drawer" class="drawer-backdrop fixed inset-0 z-[9995] bg-navyDeep/80 backdrop-blur-sm flex justify-end" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel w-full max-w-2xl h-full bg-navy border-l border-hairline overflow-y-auto p-6 sm:p-10 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b border-hairline pb-5 mb-8">
+          <span id="drawer-index" class="font-mono text-xs uppercase tracking-widest text-glacier">PROJECT 01 / 04</span>
+          <button id="close-drawer" type="button" data-cursor="CLOSE" class="interactive px-4 py-1.5 rounded-full border border-hairline font-mono text-xs uppercase tracking-widest text-cream hover:bg-cream hover:text-navy transition-colors">
+            CLOSE ✕
+          </button>
+        </div>
+
+        <div class="mb-6">
+          <div id="drawer-status-wrap" class="mb-3"></div>
+          <h3 id="drawer-title" class="display-title text-3xl sm:text-5xl font-extrabold uppercase text-cream">
+            Project Title
+          </h3>
+        </div>
+
+        <div class="mb-8">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-muted mb-3">OVERVIEW</h4>
+          <p id="drawer-description" class="text-cream/85 text-base sm:text-lg leading-relaxed"></p>
+        </div>
+
+        <div class="mb-8">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-muted mb-3">KEY HIGHLIGHTS</h4>
+          <ul id="drawer-highlights" class="space-y-2.5 text-sm sm:text-base text-cream/85"></ul>
+        </div>
+
+        <div class="mb-10">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-muted mb-3">TECH STACK</h4>
+          <div id="drawer-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div id="drawer-footer" class="pt-6 border-t border-hairline"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[10000] px-5 py-3 rounded-full border border-glacier bg-cream text-navy font-mono text-xs font-medium uppercase tracking-widest shadow-2xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-glacier"></span>
+    <span id="toast-text">EMAIL COPIED</span>
+  </div>
+
+</body>
+</html>
